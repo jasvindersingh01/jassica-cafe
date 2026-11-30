@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #FDFBF7;
+    color: #17130E;
+    font-family: 'Raleway', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-serif-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-tabular {
+    font-family: 'Source Code Pro', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F9F5EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4C3AC;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A69279;
+}

@@ -1,0 +1,3 @@
+{"key":"cafeContact","value":{"name":"JASSICA","phone":"(310) 555-0192","email":"hello@jassicacafe.com","address":"1428 Ocean Avenue, Santa Monica, CA 90401","notificationEmail":"owner@jassicacafe.com"},"updatedAt":{"$$date":1796031335475},"_id":"HRZsczejjRqPyoc6"}
+{"key":"openingHours","value":{"openTime":"07:00","closeTime":"22:00","intervalMinutes":30},"updatedAt":{"$$date":1796031335474},"_id":"JWVw576HRGrSn5nO"}
+{"key":"reservationDuration","value":60,"updatedAt":{"$$date":1796031335459},"_id":"nsZKUoAbaXQTju0g"}
