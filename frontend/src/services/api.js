@@ -1,6 +1,19 @@
 import axios from 'axios';
 
-const API_BASE = '/api';
+const getBaseUrl = () => {
+  // If explicitly specified in environment
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL.replace(/\/+$/, '');
+  }
+  // In production (Vercel deployment), point directly to Render backend
+  if (import.meta.env.PROD) {
+    return 'https://jassica-cafe.onrender.com/api';
+  }
+  // In local development, use Vite proxy /api
+  return '/api';
+};
+
+const API_BASE = getBaseUrl();
 
 const api = axios.create({
   baseURL: API_BASE,
@@ -43,7 +56,7 @@ export const adminService = {
   updateReservationStatus: (id, status) => api.put(`/admin/reservations/${id}/status`, { status }),
   getTables: () => api.get('/admin/tables'),
   createTable: (data) => api.post('/admin/tables', data),
-  updateTable: (id, data) => api.put('/admin/tables/${id}', data),
+  updateTable: (id, data) => api.put(`/admin/tables/${id}`, data),
   deleteTable: (id) => api.delete(`/admin/tables/${id}`),
   getSettings: () => api.get('/admin/settings'),
   updateSettings: (data) => api.put('/admin/settings', data),

@@ -16,6 +16,9 @@ const contactRoutes = require('./routes/contact');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Trust reverse proxy in production (Render, Vercel, Cloudflare)
+app.set('trust proxy', 1);
+
 // Connect to Database (MongoDB or embedded fallback)
 connectDB().then(() => {
   const { seedDatabase } = require('./scripts/seed');
@@ -25,11 +28,37 @@ connectDB().then(() => {
 // Initialize email subsystem
 initEmailTransporter().catch(err => console.warn('[Email] Warning:', err.message));
 
-// Middleware
+// Enhanced CORS setup for Vercel frontend & local dev
+const allowedOrigins = [
+  'https://jassica-cafe.vercel.app',
+  process.env.FRONTEND_URL,
+  'http://localhost:3000',
+  'http://localhost:5173',
+  'http://localhost:5000',
+  'http://127.0.0.1:3000',
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:5000'
+].filter(Boolean);
+
 app.use(cors({
-  origin: true,
-  credentials: true
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true);
+    if (
+      allowedOrigins.includes(origin) ||
+      origin.endsWith('.vercel.app') ||
+      origin.includes('localhost') ||
+      process.env.NODE_ENV !== 'production'
+    ) {
+      return callback(null, true);
+    }
+    return callback(null, true);
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
 }));
+app.options('*', cors());
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
