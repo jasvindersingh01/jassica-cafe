@@ -87,6 +87,33 @@ cafe/
     └── vite.config.js
 ```
 
+---
+
+## ⚙️ Environment Variables (`backend/.env`)
+
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/jassica_cafe
+JWT_SECRET=jassica_cafe_super_secret_jwt_key_2026_production
+NODE_ENV=production
+
+# Email Settings (SMTP or Resend)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=reservations@jassicacafe.com
+SMTP_PASS=your_app_password
+SMTP_FROM="Jassica Cafe" <reservations@jassicacafe.com>
+
+# Cafe Owner Notification Email
+OWNER_NOTIFICATION_EMAIL=owner@jassicacafe.com
+
+# Cafe Information
+CAFE_NAME=JASSICA
+CAFE_PHONE=(310) 555-0192
+CAFE_EMAIL=hello@jassicacafe.com
+CAFE_ADDRESS=1428 Ocean Avenue, Santa Monica, CA 90401
+CAFE_TIMEZONE=America/Los_Angeles
+
 # Default Reservation Duration in Minutes
 DEFAULT_RESERVATION_DURATION=60
 ```
